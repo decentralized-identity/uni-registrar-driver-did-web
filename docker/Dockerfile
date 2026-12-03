@@ -10,7 +10,7 @@ RUN cd /opt/driver-did-web && mvn clean install package -P war -N
 
 # build image
 
-FROM jetty:11.0.17-jre17-eclipse-temurin
+FROM jetty:12.0-jre17-eclipse-temurin
 MAINTAINER Markus Sabadello <markus@danubetech.com>
 
 # variables
@@ -28,6 +28,8 @@ RUN chown -R jetty:jetty /opt
 USER jetty
 
 #done
+
+RUN java -jar "$JETTY_HOME/start.jar" --add-modules=ee10-webapp,ee10-deploy
 
 EXPOSE 9080
 #CMD  /opt/driver-did-web/ && java -Djetty.http.port=9080 -Dorg.eclipse.jetty.annotations.maxWait=240 -jar /usr/local/jetty/start.jar
